@@ -51,4 +51,11 @@ if [ $res12 -ne $res22 ]; then
   echo "Tip: diff index.html index_bew_1.html"
 fi
 
+hnc=$(tail -20 nederlandsitaliano_onder.html | grep "hoogste_nummer=" | sed 's/  hoogste_nummer=//' | sed 's/;//')
+hnd=$(tail -5 data_orig.html | head -1)
+if [ "$hnc" -ne "$hnd" ]; then
+  echo "ER WAARSCHIJNLIJK EEN FOUT OPGETREDEN:"
+  echo "  Hoogste nummer in code ($hnc) is niet gelijk aan hoogste nummer in data ($hnd)"
+fi
+
 \rm -r data.html
